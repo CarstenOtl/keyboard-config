@@ -1,0 +1,26 @@
+name: corne
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "corne/**"
+      - "!corne/stock-firmware/**"
+      - build.sh
+      - .github/workflows/corne.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: zmkfirmware/zmk-build-arm:stable
+    env:
+      IN_ZMK_IMAGE: 1
+    steps:
+      - uses: actions/checkout@v6
+      - run: ./build.sh corne
+      - uses: actions/upload-artifact@v7
+        with:
+          name: corne-firmware
+          path: firmware/*.uf2

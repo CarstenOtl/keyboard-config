@@ -1,7 +1,2 @@
-# west workspace
-/.west/
-/build/
-/modules/
-/zephyr/*
-!/zephyr/module.yml
-/zmk*/
+/.workspace/
+/firmware/

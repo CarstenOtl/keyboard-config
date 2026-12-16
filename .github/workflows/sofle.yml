@@ -1,0 +1,26 @@
+name: sofle
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "sofle/**"
+      - "!sofle/stock-firmware/**"
+      - build.sh
+      - .github/workflows/sofle.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: zmkfirmware/zmk-build-arm:stable
+    env:
+      IN_ZMK_IMAGE: 1
+    steps:
+      - uses: actions/checkout@v6
+      - run: ./build.sh sofle
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sofle-firmware
+          path: firmware/*.uf2

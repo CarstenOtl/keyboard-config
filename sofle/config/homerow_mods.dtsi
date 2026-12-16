@@ -1,0 +1,40 @@
+/*
+ * Timeless homerow mods, after https://github.com/urob/zmk-config#timeless-homerow-mods
+ *
+ * The including keymap must first define KEYS_L, KEYS_R and THUMBS (key positions).
+ * Usage: &hml MOD KEY on the left hand, &hmr MOD KEY on the right hand.
+ *
+ * Tuning:
+ *   letters appear with a delay          -> raise require-prior-idle-ms
+ *   mods don't trigger across hands      -> lower require-prior-idle-ms
+ *   mods trigger by accident, same hand  -> raise tapping-term-ms
+ */
+/ {
+    behaviors {
+        hml: home_row_mod_left {
+            compatible = "zmk,behavior-hold-tap";
+            display-name = "Homerow Mod L";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_R THUMBS>;
+            hold-trigger-on-release;
+        };
+
+        hmr: home_row_mod_right {
+            compatible = "zmk,behavior-hold-tap";
+            display-name = "Homerow Mod R";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_L THUMBS>;
+            hold-trigger-on-release;
+        };
+    };
+};
