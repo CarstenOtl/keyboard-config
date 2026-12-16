@@ -1,2 +1,6 @@
 /.workspace/
 /firmware/
+
+# Firmware downloaded from GitHub Actions (stock-firmware/ stays tracked)
+corne-firmware*
+sofle-firmware*
