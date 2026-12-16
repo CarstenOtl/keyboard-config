@@ -75,7 +75,7 @@ You can also enter flashing mode from the keyboard, for the half the key is on:
 
 | Keyboard | Left half | Right half |
 | --- | --- | --- |
-| Corne | hold Fn + `C` | hold Fn + `,` |
+| Corne | hold Fn + left Shift | hold Fn + `,` or `H` |
 | Sofle | hold Layer 2 + `C` | hold Layer 2 + `/` |
 
 ### Settings reset
@@ -99,9 +99,10 @@ half to type over a cable. USB on the right half only charges and flashes.
 
 Tap for the letter, hold for the modifier.
 
-| `A` | `S` | `D` | `F` | `J` | `K` | `L` | `;` |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| GUI | Alt | Shift | Ctrl | Ctrl | Shift | Alt | GUI |
+| | `A` | `S` | `D` | `F` | `J` | `K` | `L` | `;` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Corne | | | Shift | Ctrl | Ctrl | Shift | | |
+| Sofle | GUI | Alt | Shift | Ctrl | Ctrl | Shift | Alt | GUI |
 
 - Use the modifier on the opposite hand from the key: `F` + `C` is same-handed, `J` + `C` is copy.
 - For a same-hand shortcut, hold the modifier for about 0.3 s before pressing the key.
@@ -110,14 +111,20 @@ Tap for the letter, hold for the modifier.
 
 ### Corne layers
 
+```
+TAB    Q  W  E  R  T          Y  U  I  O  P  DEL
+ESC    A  S  D  F  G          H  J  K  L  ;  '
+SHIFT  Z  X  C  V  B          N  M  ,  .  /  ENTER
+     GUI  NUMBER  BSPC/Fn    SPACE/Fn  SYMBOL  RALT
+```
+
 | Layer | Hold | Contents |
 | --- | --- | --- |
-| QWERTY | | letters, arrows on the joystick |
-| NUMBER | left middle thumb | numbers, arrows on `H` `J` `K` `L`, Bluetooth, RGB |
+| NUMBER | left middle thumb | numbers, arrows on `H` `J` `K` `L`, Home/End, Page Up/Down, Bluetooth, RGB |
 | SYMBOL | right middle thumb | symbols, brackets, mouse buttons |
-| Fn | Space or Enter thumb | F1 to F12, mouse buttons, reset, flashing mode |
+| Fn | Backspace or Space thumb | F1 to F12, mouse buttons, reset, flashing mode |
 
-Double-tap left Shift for Caps Lock.
+Media keys are on Fn: `X` previous, `C` play/pause, `V` next, `B` mute.
 
 ### Sofle layers
 
@@ -136,8 +143,8 @@ Each profile remembers one computer. Select a free profile, then pair from the c
 | Action | Corne | Sofle |
 | --- | --- | --- |
 | Select a profile | NUMBER + `S` `D` `F` `G` | LAYER2 + `1` to `5` |
-| Clear the current profile | SYMBOL + `A` | LAYER2 + `Q` |
-| Clear all profiles | NUMBER + `A` | LAYER2 + `W` |
+| Clear the current profile | NUMBER or SYMBOL + Esc | LAYER2 + `Q` |
+| Clear all profiles | not assigned | LAYER2 + `W` |
 | Send to USB | SYMBOL + `Z` | LAYER2 + `A` |
 | Send to Bluetooth | SYMBOL + `X` | LAYER2 + `S` |
 
@@ -174,7 +181,8 @@ Homerow mod tuning:
 | Same-hand shortcuts take too long | lower `tapping-term-ms` |
 
 [DYA Studio](https://studio.dya.cormoran.works/) can edit the keymap live, but it saves to the keyboard and not to
-this repo. Those saved edits override the keymap you flash.
+this repo. Those saved edits override the keymap you flash. It connects
+over USB only when the output is set to USB, see [Bluetooth and USB](#bluetooth-and-usb).
 
 ## Troubleshooting
 
