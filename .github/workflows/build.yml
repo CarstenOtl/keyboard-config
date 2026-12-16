@@ -1,0 +1,12 @@
+name: Build firmware
+on:
+  workflow_dispatch:
+  push:
+    paths-ignore:
+      - "**.md"
+      - "stock-firmware/**"
+
+jobs:
+  build:
+    # Keep this commit in step with the zmk revision in config/west.yml
+    uses: cormoran/zmk/.github/workflows/build-user-config.yml@e5c9b6915b56801193e359dd9bad4a167ce0d1b8
