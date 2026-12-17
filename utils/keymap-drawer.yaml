@@ -1,0 +1,43 @@
+# Labels and style for utils/draw.sh, see https://github.com/caksoylar/keymap-drawer/blob/main/CONFIGURATION.md
+draw_config:
+  dark_mode: auto
+  append_colon_to_layer_header: false
+parse_config:
+  mark_alternate_layer_activators: true
+  raw_binding_map:
+    "&kp BACKSPACE": BSPC
+    "&kp DELETE": DEL
+    "&kp LEFT_GUI": LGUI
+    "&kp RIGHT_SHIFT": RSHFT
+    "&kp RET": ENTER
+    "&kp PRINTSCREEN": PRINT
+    "&kp SCROLLLOCK": SCROLL LOCK
+    "&kp PAUSE_BREAK": PAUSE
+    "&kp C_PP": PLAY
+    "&mmv MOVE_UP": {t: ↑, h: mouse}
+    "&mmv MOVE_DOWN": {t: ↓, h: mouse}
+    "&mmv MOVE_LEFT": {t: ←, h: mouse}
+    "&mmv MOVE_RIGHT": {t: →, h: mouse}
+    "&mkp LCLK": {t: left, h: click}
+    "&mkp MCLK": {t: middle, h: click}
+    "&mkp RCLK": {t: right, h: click}
+    "&mkp MB4": {t: back, h: mouse}
+    "&mkp MB5": {t: fwd, h: mouse}
+    "&bt BT_SEL 0": BT 1
+    "&bt BT_SEL 1": BT 2
+    "&bt BT_SEL 2": BT 3
+    "&bt BT_SEL 3": BT 4
+    "&bt BT_SEL 4": BT 5
+    "&bt BT_CLR": BT clear
+    "&out OUT_USB": USB
+    "&out OUT_BLE": BLE
+    "&rgb_ug RGB_ON": RGB on
+    "&rgb_ug RGB_OFF": RGB off
+    "&rgb_ug RGB_EFF": RGB effect +
+    "&rgb_ug RGB_EFR": RGB effect -
+    "&rgb_ug RGB_SPI": RGB speed +
+    "&rgb_ug RGB_BRI": RGB bright +
+    "&rgb_ug RGB_BRD": RGB bright -
+    "&studio_unlock": studio unlock
+    "&bootloader": flash mode
+    "&sys_reset": reset

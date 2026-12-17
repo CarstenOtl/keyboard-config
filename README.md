@@ -16,6 +16,8 @@ Each keyboard is self-contained. The two folders share no files, so a change to 
 
 ```
 corne/
+  README.md                      keymap drawing and layers
+  keymap.svg                     the drawing, made by utils/draw.sh
   config/eyelash_corne.keymap    layers, combos, encoder
   config/eyelash_corne.conf      sleep, debounce, RGB, Bluetooth power
   config/homerow_mods.dtsi       homerow mod timings
@@ -24,6 +26,8 @@ corne/
   stock-firmware/                vendor builds from June 2026
 sofle/                           same layout, eyelash_sofle
 build.sh                         builds either keyboard
+utils/draw.sh                    draws the layers of both keyboards
+utils/keymap-drawer.yaml         labels and style of the drawings
 .github/workflows/               one build per keyboard
 ```
 
@@ -75,8 +79,7 @@ You can also enter flashing mode from the keyboard, for the half the key is on:
 
 | Keyboard | Left half | Right half |
 | --- | --- | --- |
-| Corne | hold Fn + left Shift | hold Fn + `,` or `H` |
-| Sofle | hold Layer 2 + `C` | hold Layer 2 + `/` |
+| Corne and Sofle | hold Fn + left Shift | hold Fn + `,` or `H` |
 
 ### Settings reset
 
@@ -99,59 +102,41 @@ half to type over a cable. USB on the right half only charges and flashes.
 
 Tap for the letter, hold for the modifier.
 
-| | `A` | `S` | `D` | `F` | `J` | `K` | `L` | `;` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Corne | | | Shift | Ctrl | Ctrl | Shift | | |
-| Sofle | GUI | Alt | Shift | Ctrl | Ctrl | Shift | Alt | GUI |
+| `D` | `F` | `J` | `K` |
+| --- | --- | --- | --- |
+| Shift | Ctrl | Ctrl | Shift |
 
 - Use the modifier on the opposite hand from the key: `F` + `C` is same-handed, `J` + `C` is copy.
 - For a same-hand shortcut, hold the modifier for about 0.3 s before pressing the key.
 - A modifier pressed within 150 ms of another key counts as a letter. For capitals while typing fast, the normal
   Shift key is more reliable.
 
-### Corne layers
+### Layers
 
-```
-TAB    Q  W  E  R  T          Y  U  I  O  P  DEL
-ESC    A  S  D  F  G          H  J  K  L  ;  '
-SHIFT  Z  X  C  V  B          N  M  ,  .  /  ENTER
-     GUI  NUMBER  BSPC/Fn    SPACE/Fn  SYMBOL  RALT
-```
+Both keyboards use the same four layers: QWERTY, NUMBER, SYMBOL and Fn. Each keyboard's README has the drawings and
+what every layer does:
 
-| Layer | Hold | Contents |
-| --- | --- | --- |
-| NUMBER | left middle thumb | numbers, arrows on `H` `J` `K` `L`, Home/End, Page Up/Down, Bluetooth, RGB |
-| SYMBOL | right middle thumb | symbols, brackets, mouse buttons |
-| Fn | Backspace or Space thumb | F1 to F12, mouse buttons, reset, flashing mode |
-
-Media keys are on Fn: `X` previous, `C` play/pause, `V` next, `B` mute.
-
-### Sofle layers
-
-| Layer | Hold | Contents |
-| --- | --- | --- |
-| LAYER0 | | letters and numbers, arrows on the joystick |
-| LAYER1 | `mo 1`, left of the left Space | F keys, navigation, mouse buttons, RGB |
-| LAYER2 | `mo 2`, right of the right Enter | Bluetooth, F keys, reset, flashing mode |
-
-LAYER3 and LAYER4 are empty, with no key assigned to reach them.
+- [Corne keymap](corne/README.md)
+- [Sofle keymap](sofle/README.md), which also covers its extra keys
 
 ### Bluetooth and USB
 
 Each profile remembers one computer. Select a free profile, then pair from the computer.
 
-| Action | Corne | Sofle |
-| --- | --- | --- |
-| Select a profile | NUMBER + `S` `D` `F` `G` | LAYER2 + `1` to `5` |
-| Clear the current profile | NUMBER or SYMBOL + Esc | LAYER2 + `Q` |
-| Clear all profiles | not assigned | LAYER2 + `W` |
-| Send to USB | SYMBOL + `Z` | LAYER2 + `A` |
-| Send to Bluetooth | SYMBOL + `X` | LAYER2 + `S` |
+| Action | Keys |
+| --- | --- |
+| Select a profile | NUMBER + `S` `D` `F` `G`, or on the Sofle SYMBOL + `1` to `5` |
+| Clear the current profile | NUMBER or SYMBOL + the Esc key left of `A` |
+| Clear all profiles | not assigned |
+| Send to USB | SYMBOL + `Z` |
+| Send to Bluetooth | SYMBOL + `X` |
 
 ### Encoder and joystick
 
-Turning the encoder changes the volume. The joystick gives arrow keys, and Enter when pressed. On the other layers
-it moves the mouse, and pressing it is a left click.
+Turning the encoder changes the volume. Pressing it is Space, or mute on NUMBER and Fn.
+
+The joystick gives arrow keys, and Enter when pressed. On the other layers it moves the mouse, and pressing it is a
+left click.
 
 ### Power
 
@@ -170,6 +155,10 @@ it moves the mouse, and pressing it is a left click.
 | ZMK version | the `revision` lines in `<keyboard>/config/west.yml` |
 
 Key codes are in the [ZMK docs](https://zmk.dev/docs/keymaps/list-of-keycodes).
+
+After changing a key or layer, run `./utils/draw.sh` to update the drawings in each keyboard's README. It needs
+[uv](https://docs.astral.sh/uv/) and uses [keymap-drawer](https://github.com/caksoylar/keymap-drawer). Labels are set
+in `utils/keymap-drawer.yaml`.
 
 Homerow mod tuning:
 

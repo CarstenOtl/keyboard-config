@@ -101,53 +101,53 @@
 
         layer0 {
             bindings = <
-&kp ESC     &kp N1     &kp N2        &kp N3        &kp N4  &kp N5       &kp UP_ARROW     &kp N6     &kp N7     &kp N8     &kp N9           &kp N0      &kp BACKSPACE
-&kp TAB     &kp Q      &kp W         &kp E         &kp R   &kp T        &kp DOWN_ARROW   &kp Y      &kp U      &kp I      &kp O            &kp P       &kp BSLH
-&kp CAPS  &hml LGUI A  &hml LALT S  &hml LSHFT D  &hml LCTRL F  &kp G  &kp LEFT_ARROW  &kp H  &hmr LCTRL J  &hmr RSHFT K  &hmr LALT L  &hmr LGUI SEMI  &kp APOS
-&kp LSHFT   &kp Z      &kp X         &kp C         &kp V   &kp B        &kp RIGHT_ARROW  &kp N      &kp M      &kp COMMA  &kp DOT          &kp FSLH    &kp ENTER
-&kp C_MUTE  &kp LCTRL  &kp LEFT_GUI  &kp LEFT_ALT  &mo 1   &kp SPACE    &kp ENTER        &kp SPACE  &kp ENTER  &mo 2      &kp RIGHT_SHIFT  &kp DELETE
+&kp ESC    &kp N1     &kp N2        &kp N3        &kp N4        &kp N5        &kp UP       &kp N6       &kp N7        &kp N8        &kp N9           &kp N0      &kp BACKSPACE
+&kp TAB    &kp Q      &kp W         &kp E         &kp R         &kp T         &kp DOWN     &kp Y        &kp U         &kp I         &kp O            &kp P       &kp DEL
+&kp ESC    &kp A      &kp S         &hml LSHFT D  &hml LCTRL F  &kp G         &kp LEFT     &kp H        &hmr RCTRL J  &hmr RSHFT K  &kp L            &kp SEMI    &kp SQT
+&kp LSHFT  &kp Z      &kp X         &kp C         &kp V         &kp B         &kp RIGHT    &kp N        &kp M         &kp COMMA     &kp DOT          &kp FSLH    &kp ENTER
+&kp SPACE  &kp LCTRL  &kp LEFT_GUI  &kp LGUI      &mo 1         &lt 3 BSPC    &kp ENTER    &lt 3 SPACE  &mo 2         &kp RALT      &kp RIGHT_SHIFT  &kp DELETE
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
-            display-name = "LAYER0";
+            display-name = "QWERTY";
         };
 
         layer_1 {
             bindings = <
-&kp GRAVE   &kp F1           &kp F2          &kp F3           &kp F4           &kp F5             &mmv MOVE_UP     &kp F6           &kp F7           &kp F8      &kp F9     &kp F10           &trans
-&trans      &kp GRAVE        &mkp LCLK       &mkp MCLK        &mkp RCLK        &mkp MB4           &mmv MOVE_DOWN   &kp PG_UP        &kp END          &kp UP      &kp HOME   &kp MINUS         &kp EQUAL
-&trans      &kp TILDE        &trans          &trans           &trans           &mkp MB5           &mmv MOVE_LEFT   &kp PG_DN        &kp LEFT         &kp DOWN    &kp RIGHT  &kp LEFT_BRACKET  &kp RIGHT_BRACKET
-&trans      &rgb_ug RGB_OFF  &rgb_ug RGB_ON  &rgb_ug RGB_EFF  &rgb_ug RGB_EFR  &rgb_ug RGB_SPI    &mmv MOVE_RIGHT  &rgb_ug RGB_BRI  &rgb_ug RGB_BRD  &kp INSERT  &kp F11    &kp F12           &trans
-&kp C_MUTE  &trans           &trans          &trans           &trans           &trans             &mkp LCLK        &trans           &trans           &trans      &trans     &trans
+&kp GRAVE       &kp F1           &kp F2        &kp F3        &kp F4        &kp F5             &mmv MOVE_UP       &kp F6           &kp F7           &kp F8           &kp F9           &kp F10   &trans
+&trans          &kp N1           &kp N2        &kp N3        &kp N4        &kp N5             &mmv MOVE_DOWN     &kp N6           &kp N7           &kp N8           &kp N9           &kp N0    &kp BSPC
+&bt BT_CLR      &trans           &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3       &mmv MOVE_LEFT     &kp LEFT         &kp DOWN         &kp UP           &kp RIGHT        &kp HOME  &kp PG_UP
+&rgb_ug RGB_ON  &rgb_ug RGB_OFF  &trans        &trans        &trans        &rgb_ug RGB_EFF    &mmv MOVE_RIGHT    &rgb_ug RGB_EFR  &rgb_ug RGB_SPI  &rgb_ug RGB_BRI  &rgb_ug RGB_BRD  &kp END   &kp PG_DN
+&kp C_MUTE      &trans           &trans        &trans        &trans        &trans             &mkp LCLK          &kp INS          &kp DEL          &trans           &trans           &trans
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
-            display-name = "LAYER1";
+            display-name = "NUMBER";
         };
 
         layer_2 {
             bindings = <
-&kp TILDE  &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &mmv MOVE_UP     &kp F6  &kp F7  &kp F8      &kp F9     &kp F10      &trans
-&trans     &bt BT_CLR    &bt BT_CLR_ALL  &trans        &trans        &trans          &mmv MOVE_DOWN   &trans  &trans  &kp F11     &kp F12    &kp UNDER    &kp PLUS
-&trans     &out OUT_USB  &out OUT_BLE    &trans        &trans        &trans          &mmv MOVE_LEFT   &trans  &trans  &trans      &trans     &kp LBRC     &kp RBRC
-&trans     &sys_reset    &trans          &bootloader   &trans        &trans          &mmv MOVE_RIGHT  &trans  &trans  &sys_reset  &soft_off  &bootloader  &trans
-&trans     &trans        &trans          &trans        &trans        &trans          &mkp LCLK        &trans  &trans  &trans      &trans     &trans
+&kp TILDE   &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &mmv MOVE_UP       &kp F6     &kp F7     &kp F8     &kp F9    &kp F10   &trans
+&trans      &kp EXCL      &kp AT        &kp HASH      &kp DLLR      &kp PRCNT       &mmv MOVE_DOWN     &kp CARET  &kp AMPS   &kp ASTRK  &kp LPAR  &kp RPAR  &kp BSPC
+&bt BT_CLR  &trans        &mkp LCLK     &mkp MCLK     &mkp RCLK     &mkp MB4        &mmv MOVE_LEFT     &kp MINUS  &kp EQUAL  &kp LBKT   &kp RBKT  &kp BSLH  &kp GRAVE
+&trans      &out OUT_USB  &out OUT_BLE  &none         &none         &mkp MB5        &mmv MOVE_RIGHT    &kp UNDER  &kp PLUS   &kp LBRC   &kp RBRC  &kp PIPE  &kp TILDE
+&trans      &trans        &trans        &trans        &trans        &kp SPACE       &mkp LCLK          &kp RET    &trans     &trans     &trans    &trans
             >;
 
-            display-name = "LAYER2";
+            display-name = "SYMBOL";
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
         layer_3 {
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+&trans          &trans      &trans      &trans     &trans      &trans        &mmv MOVE_UP       &trans       &trans     &trans       &trans      &trans           &trans
+&studio_unlock  &kp F1      &kp F2      &kp F3     &kp F4      &kp F5        &mmv MOVE_DOWN     &kp F6       &kp F7     &kp F8       &kp F9      &kp F10          &kp F11
+&trans          &trans      &mkp LCLK   &mkp MCLK  &mkp RCLK   &trans        &mmv MOVE_LEFT     &bootloader  &mkp LCLK  &mkp MCLK    &mkp RCLK   &kp PRINTSCREEN  &kp F12
+&bootloader     &sys_reset  &kp C_PREV  &kp C_PP   &kp C_NEXT  &kp C_MUTE    &mmv MOVE_RIGHT    &trans       &trans     &bootloader  &sys_reset  &kp SCROLLLOCK   &kp PAUSE_BREAK
+&kp C_MUTE      &trans      &trans      &trans     &trans      &trans        &mkp LCLK          &trans       &trans     &trans       &trans      &trans
             >;
 
-            display-name = "LAYER3";
+            display-name = "Fn";
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
